@@ -1,13 +1,123 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --background: #ffffff;
-    --foreground: black;
+    color-scheme: light;
+    --background: #f5f3ee;
+    --surface: #fbfaf7;
+    --foreground: #191a17;
+    --muted: #74756e;
+    --faint: #9a9b94;
+    --line: rgba(25, 26, 23, 0.12);
+    --line-strong: rgba(25, 26, 23, 0.2);
+    --soft: rgba(25, 26, 23, 0.055);
+    --accent: #687257;
+    --shadow: 0 1px 2px rgba(25, 26, 23, 0.04),
+        0 18px 60px rgba(25, 26, 23, 0.07);
+}
+
+.dark {
+    color-scheme: dark;
+    --background: #141512;
+    --surface: #1a1b18;
+    --foreground: #eeede7;
+    --muted: #a1a29a;
+    --faint: #777970;
+    --line: rgba(238, 237, 231, 0.11);
+    --line-strong: rgba(238, 237, 231, 0.19);
+    --soft: rgba(238, 237, 231, 0.065);
+    --accent: #aab493;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.2),
+        0 24px 70px rgba(0, 0, 0, 0.26);
+}
+
+* {
+    box-sizing: border-box;
+    border-color: var(--line);
+}
+
+html {
+    background: var(--background);
+    scroll-behavior: smooth;
 }
 
 body {
+    min-height: 100vh;
+    margin: 0;
     background: var(--background);
     color: var(--foreground);
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.article-input {
+    box-shadow: var(--shadow);
+    transition: border-color 160ms ease, box-shadow 160ms ease,
+        background-color 180ms ease;
+}
+
+.article-input:focus-within {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow), 0 0 0 3px var(--soft);
+}
+
+.result-enter {
+    animation: result-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.loading-dot {
+    animation: loading-pulse 1.25s ease-in-out infinite;
+}
+
+.loading-dot:nth-child(2) {
+    animation-delay: 140ms;
+}
+
+.loading-dot:nth-child(3) {
+    animation-delay: 280ms;
+}
+
+@keyframes result-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loading-pulse {
+    0%,
+    70%,
+    100% {
+        opacity: 0.28;
+        transform: translateY(0);
+    }
+    35% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
